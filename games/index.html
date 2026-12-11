@@ -331,7 +331,16 @@
                     googleBtn.target = '_blank';
 					googleBtn.textContent = 'Get it on Google Play';
 					btnGroup.appendChild(googleBtn);
-					}
+				}
+				if (info.webUrl) {
+				    var a3 = document.createElement('a');
+				    a3.href = folder + '/' + info.webUrl;
+				    a3.className = 'btn btn-google';
+				    a3.target = '_blank';
+				    a3.textContent = 'Play in Browser';
+				    btnGroup.appendChild(a3);
+				}
+				
 					infoDiv.appendChild(title);
 					infoDiv.appendChild(desc);
 					infoDiv.appendChild(btnGroup);

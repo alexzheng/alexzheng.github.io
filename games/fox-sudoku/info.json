@@ -3,8 +3,6 @@
   "description": "Meet Fox Sudoku, your adorable fox companion in a world of clever puzzles! Put your logic skills to the test with colorful grids, clever challenges, and over 10,000 unique puzzles.",
   "appStoreUrl": "https://apps.apple.com/us/app/fox-sudoku-brain-puzzles/id6830502035",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.rainbow.foxlet",
-  "screenshots": [
-    "1.png",
-    "2.png"
-  ]
+  "webUrl": "play/index.html",
+  "screenshots": [ "1.png", "2.png"]
 }

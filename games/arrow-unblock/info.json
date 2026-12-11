@@ -1,10 +1,8 @@
 {
   "title": "Fox Sudoku - Brain Puzzle",
   "description": "A minimalist logic puzzle game that challenges your mind and creativity. Navigate through intricate mazes of arrows and clear the grid.",
-  "appStoreUrl": "https://apps.apple.com/us/app/fox-sudoku-brain-puzzles/id6830502035",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.rainbow.foxlet",
-  "screenshots": [
-    "1.png",
-    "2.png"
-  ]
+  "appStoreUrl": "",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.rainbow.arrows",
+  "webUrl": "play/index.html",
+  "screenshots": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"]
 }
