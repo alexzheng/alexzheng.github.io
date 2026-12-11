@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Studio – Games & Apps</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent-color: #0071e3;
+            --card-bg: #f5f5f7;
+            --border-color: #e5e5ea;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .studio-logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .studio-tagline {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2.section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 32px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .app-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            background-color: #e5e5ea;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .app-info {
+            flex: 1;
+        }
+
+        .app-info h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .app-info p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .store-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .btn-apple {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .btn-google {
+            background-color: #ffffff;
+            color: #1d1d1f;
+            border: 1px solid #d2d2d7;
+        }
+
+        .screenshots-gallery {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            margin-top: 22px;
+            padding-bottom: 8px;
+            scrollbar-width: thin;
+        }
+
+        .screenshots-gallery img {
+            height: 260px;
+            width: auto;
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+        }
+
+        .support-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .faq-item {
+            margin-bottom: 18px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .faq-a {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .contact-email {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 40px 0 60px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .app-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .store-buttons {
+                justify-content: center;
+            }
+            .screenshots-gallery img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="studio-logo">RAINBOW STUDIO</div>
+        <div class="studio-tagline">Crafting simple, fun, and engaging mobile experiences</div>
+    </header>
+
+    <section id="games">
+        <h2 class="section-title">Our Games</h2>
+        <div id="apps-container">
+            <p style="color: var(--text-secondary);">Loading apps...</p>
+        </div>
+    </section>
+
+    <section id="support">
+        <h2 class="section-title">Support & FAQ</h2>
+        <div class="support-box">
+            <div class="faq-item">
+                <div class="faq-q">Q: How do I restore my purchases or subscriptions?</div>
+                <div class="faq-a">A: Make sure you are signed in with the same Apple ID used for the original purchase. Open the in-app Settings menu and tap "Restore Purchases".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q: The app is crashing or freezing. What should I do?</div>
+                <div class="faq-a">A: Please force-close the app completely and restart it. You can also check the App Store to ensure you have the latest version installed.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q: Need further assistance or have feedback?</div>
+                <div class="faq-a">A: Feel free to reach out to our support team via email. We typically respond within 24 hours.</div>
+                <a href="mailto:support@yourdomain.com" class="contact-email">Contact Support: support@yourdomain.com</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="privacy">
+        <h2 class="section-title">Privacy Policy</h2>
+        <div class="support-box">
+            <p class="faq-a">
+                We respect your privacy. Our applications do not collect, store, or sell your personally identifiable information without your consent. If third-party analytics or advertising services are used, data is handled strictly to improve app performance and deliver core services. If you have any privacy-related questions, please contact us via the support email listed above.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#games">Games</a>
+            <a href="#support">Support</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="mailto:support@yourdomain.com">Contact Us</a>
+        </div>
+        <div>© 2026 Rainbow Studio. All rights reserved.</div>
+    </footer>
+</div>
+
+<script>
+    async function loadApps() {
+        const container = document.getElementById('apps-container');
+        try {
+            const listRes = await fetch('apps-list.json');
+            if (!listRes.ok) {
+                throw new Error('HTTP ' + listRes.status + ' when loading apps-list.json');
+            }
+            const folders = await listRes.json();
+
+            container.innerHTML = '';
+
+            for (const folder of folders) {
+                const infoRes = await fetch(folder + '/info.json');
+                if (!infoRes.ok) {
+                    console.warn('Skipped folder (cannot load info.json):', folder);
+                    continue;
+                }
+                const info = await infoRes.json();
+
+                const card = document.createElement('div');
+                card.className = 'app-card';
+
+                const header = document.createElement('div');
+                header.className = 'app-header';
+
+                const icon = document.createElement('img');
+                icon.className = 'app-icon';
+                icon.src = folder + '/icon.png';
+                icon.alt = info.title + ' Icon';
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'app-info';
+
+                const title = document.createElement('h3');
+                title.textContent = info.title;
+
+                const desc = document.createElement('p');
+                desc.textContent = info.description;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = 'store-buttons';
+
+                if (info.appStoreUrl) {
+                    const appleBtn = document.createElement('a');
+                    appleBtn.href = info.appStoreUrl;
+                    appleBtn.className = 'btn btn-apple';
+                    appleBtn.target = '_blank';
+                    appleBtn.textContent = 'Download on the App Store';
+                    btnGroup.appendChild(appleBtn);
+                }
+
+                if (info.googlePlayUrl) {
+                    const googleBtn = document.createElement('a');
+                    googleBtn.href = info.googlePlayUrl;
+                    googleBtn.className = 'btn btn-google';
+                    googleBtn.target = '_blank';
+					googleBtn.textContent = 'Get it on Google Play';
+					btnGroup.appendChild(googleBtn);
+					}
+					infoDiv.appendChild(title);
+					infoDiv.appendChild(desc);
+					infoDiv.appendChild(btnGroup);
+					header.appendChild(icon);
+					header.appendChild(infoDiv);
+					card.appendChild(header);
+					if (info.screenshots && info.screenshots.length > 0) {
+					const gallery = document.createElement('div');
+					gallery.className = 'screenshots-gallery';
+					info.screenshots.forEach(function(imgName) {
+					const img = document.createElement('img');
+					img.src = folder + '/' + imgName;
+					img.alt = info.title + ' screenshot';
+					img.loading = 'lazy';
+					gallery.appendChild(img);
+					});
+					card.appendChild(gallery);
+					}
+					container.appendChild(card);
+					}
+					} catch (error) {
+					console.error(error);
+					container.textContent = 'Load failed: ' + error.message;
+					}
+					}
+					// 在此处直接调用 loadApps()
+					loadApps();
+</script>
+</body>
+</html>
