@@ -1,218 +1,264 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="Independent games made with curiosity, clarity, and care.">
-  <title>Small Hours Studio — Independent Games</title>
-  <style>
-    :root {
-      --paper: #f6f5f1;
-      --ink: #171916;
-      --muted: #777a72;
-      --line: #dedfd8;
-      --accent: #ff6848;
-      --card: #fffefa;
-      --radius: 22px;
-      --max: 1180px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
-    header {
-      height: 88px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 760; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 34px; height: 34px; display: grid; place-items: center;
-      border-radius: 11px; color: white; background: var(--ink); font-size: 17px;
-    }
-    nav { display: flex; gap: 34px; align-items: center; font-size: 13px; color: #555950; }
-    nav a { transition: color .2s ease; }
-    nav a:hover { color: var(--accent); }
-    .nav-contact { padding: 11px 17px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); }
-    .hero { padding: 116px 0 108px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px; align-items: end; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 750; color: var(--muted); }
-    h1 { margin: 23px 0 24px; font-size: clamp(48px, 7.3vw, 91px); line-height: .99; letter-spacing: -.075em; font-weight: 720; max-width: 760px; }
-    h1 span { color: var(--accent); }
-    .hero-copy { max-width: 330px; padding-bottom: 8px; }
-    .hero-copy p { color: #62665e; font-size: 15px; line-height: 1.8; margin: 0 0 25px; }
-    .text-link { display: inline-flex; gap: 12px; align-items: center; font-size: 13px; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 7px; }
-    .text-link b { color: var(--accent); font-size: 18px; transition: transform .2s ease; }
-    .text-link:hover b { transform: translate(3px,-3px); }
-    .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; }
-    h2 { margin: 10px 0 0; font-size: clamp(32px, 4vw, 48px); letter-spacing: -.06em; line-height: 1; }
-    .section-note { font-size: 12px; color: var(--muted); }
-    .games { padding: 0 0 126px; }
-    .game-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .game-card {
-      background: var(--card); border: 1px solid #e8e8e1; border-radius: var(--radius);
-      overflow: hidden; transition: transform .28s ease, box-shadow .28s ease;
-    }
-    .game-card:hover { transform: translateY(-6px); box-shadow: 0 18px 45px #24271b12; }
-    .art {
-      min-height: 245px; position: relative; overflow: hidden; display: grid; place-items: center;
-      background: #e9e9df;
-    }
-    .art::before, .art::after { content: ""; position: absolute; border-radius: 50%; }
-    .art::before { width: 210px; height: 210px; background: #ffffff66; top: -80px; right: -48px; }
-    .art::after { width: 160px; height: 160px; border: 1px solid #ffffff99; bottom: -92px; left: -25px; }
-    .art-one { background: #f4c6a9; }
-    .art-two { background: #c9d9c8; }
-    .art-three { background: #d8d2ed; }
-    .app-icon {
-      width: 116px; height: 116px; border-radius: 28px; display: grid; place-items: center;
-      font-size: 55px; box-shadow: 0 18px 35px #1a1a1a20; position: relative; z-index: 1;
-      background: #fff9ed; transform: rotate(-7deg); transition: transform .35s ease;
-    }
-    .game-card:hover .app-icon { transform: rotate(0) scale(1.06); }
-    .art-two .app-icon { background: #253d36; color: #f6d58a; }
-    .art-three .app-icon { background: #554c78; color: #fff; }
-    .card-body { padding: 22px 22px 24px; }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    h3 { font-size: 20px; letter-spacing: -.045em; margin: 0; }
-    .tag { color: #74786e; border: 1px solid var(--line); border-radius: 99px; padding: 6px 9px; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
-    .card-body p { margin: 12px 0 20px; min-height: 48px; color: #73766e; font-size: 12px; line-height: 1.7; }
-    .card-link { font-size: 11px; font-weight: 750; letter-spacing: .04em; }
-    .card-link span { color: var(--accent); padding-left: 5px; }
-    .about {
-      background: #1c211d; color: #f7f6ef; border-radius: 30px; padding: 68px 7%;
-      display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; margin-bottom: 120px;
-    }
-    .about .eyebrow { color: #a7aea3; }
-    .about h2 { font-size: clamp(34px, 4.2vw, 53px); line-height: 1.05; }
-    .about p { margin: 4px 0 0; color: #c0c5bb; font-size: 14px; line-height: 1.9; max-width: 510px; }
-    .about .accent-line { width: 42px; height: 3px; background: var(--accent); margin-top: 26px; }
-    footer { border-top: 1px solid var(--line); padding: 27px 0 35px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a:hover { color: var(--ink); }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    @media (max-width: 800px) {
-      .wrap { width: min(100% - 40px, var(--max)); }
-      header { height: 72px; }
-      nav { gap: 18px; }
-      .hero { padding: 84px 0 78px; grid-template-columns: 1fr; gap: 20px; }
-      .hero-copy { max-width: 470px; }
-      .game-grid { grid-template-columns: repeat(2, 1fr); }
-      .about { grid-template-columns: 1fr; gap: 26px; padding: 48px 8%; margin-bottom: 80px; }
-    }
-    @media (max-width: 540px) {
-      .wrap { width: calc(100% - 36px); }
-      nav a:not(.nav-contact) { display: none; }
-      .hero { padding: 70px 0 66px; }
-      h1 { font-size: clamp(48px, 14vw, 68px); }
-      .section-head { align-items: start; flex-direction: column; gap: 12px; }
-      .game-grid { grid-template-columns: 1fr; gap: 14px; }
-      .art { min-height: 225px; }
-      .card-body p { min-height: 0; }
-      footer { align-items: flex-start; flex-direction: column; gap: 18px; }
-      .footer-links { flex-wrap: wrap; gap: 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Studio – Mobile Games & Apps</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent-color: #0071e3;
+            --card-bg: #f5f5f7;
+            --border-color: #e5e5ea;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .studio-logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .studio-tagline {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2.section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* App Cards */
+        .app-card {
+            display: flex;
+            align-items: flex-start;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            gap: 24px;
+        }
+
+        .app-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            background-color: #ddd;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .app-info h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .app-info p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        .store-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .btn-apple {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .btn-google {
+            background-color: #ffffff;
+            color: #1d1d1f;
+            border: 1px solid #d2d2d7;
+        }
+
+        /* Support & FAQ */
+        .support-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .faq-item {
+            margin-bottom: 18px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-q {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .faq-a {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .contact-email {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0 60px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .footer-links {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .app-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .store-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="wrap">
-    <a class="brand" href="#" aria-label="Small Hours Studio home">
-      <span class="brand-mark">s.</span><span>small hours<span style="color:var(--accent)">.</span></span>
-    </a>
-    <nav aria-label="Main navigation">
-      <a href="#games">Games</a>
-      <a href="#studio">Studio</a>
-      <a class="nav-contact" href="mailto:hello@example.com">Get in touch ↗</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero wrap">
-      <div>
-        <div class="eyebrow">Independent game studio · Playful by design</div>
-        <h1>Small games.<br>Big <span>feelings.</span></h1>
-      </div>
-      <div class="hero-copy">
-        <p>We make thoughtful little games with satisfying ideas, charming details, and room for one more round.</p>
-        <a class="text-link" href="#games">Explore our games <b>↗</b></a>
-      </div>
+<div class="container">
+    <!-- Studio Header -->
+    <header>
+        <div class="studio-logo">RAINBOW STUDIO</div>
+        <div class="studio-tagline">Crafting simple, fun, and engaging mobile experiences</div>
+    </header>
+
+    <!-- Games Showcase (#games anchor) -->
+    <section id="games">
+        <h2 class="section-title">Our Games</h2>
+
+        <!-- Game 1 -->
+        <div class="app-card">
+            <!-- Replace with your actual app icon URL -->
+            <img src="icons/fox.png" alt="App Icon" class="app-icon">
+            <div class="app-info">
+                <h3>Fox Sudoku: Brain Puzzles</h3>
+                <p>A minimalist logic puzzle game that challenges your mind and creativity. Navigate through intricate levels, plan every move carefully, and enjoy a satisfying problem-solving experience.</p>
+                <div class="store-buttons">
+                    <a href="https://apps.apple.com/us/app/fox-sudoku-brain-puzzles/id6830502035" class="btn btn-apple" target="_blank">Download on the App Store</a>
+                    <!-- Remove the line below if your app is iOS-only -->
+                    <a href="https://play.google.com/store/apps/details?id=com.rainbow.foxlet" class="btn btn-google" target="_blank">Get it on Google Play</a>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="games wrap" id="games">
-      <div class="section-head reveal">
-        <div><div class="eyebrow">A few things we've made</div><h2>Our games</h2></div>
-        <div class="section-note">Made with curiosity &amp; care.</div>
-      </div>
-      <div class="game-grid">
-        <article class="game-card reveal">
-          <div class="art art-one"><div class="app-icon" aria-hidden="true">🦊</div></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Fox Sudoku</h3><span class="tag">Puzzle</span></div>
-            <p>A cozy logic puzzle adventure. Find the pattern, trust your reasoning, and solve one more board.</p>
-            <a class="card-link" href="#" aria-label="Learn more about Fox Sudoku">COMING SOON <span>↗</span></a>
-          </div>
-        </article>
-        <article class="game-card reveal">
-          <div class="art art-two"><div class="app-icon" aria-hidden="true">↗</div></div>
-          <div class="card-body">
-            <div class="card-top"><h3>Arrow Escape</h3><span class="tag">Logic</span></div>
-            <p>A clean, clever challenge about space, direction, and finding a way through.</p>
-            <a class="card-link" href="#" aria-label="Learn more about Arrow Escape">COMING SOON <span>↗</span></a>
-          </div>
-        </article>
-        <article class="game-card reveal">
-          <div class="art art-three"><div class="app-icon" aria-hidden="true">✳</div></div>
-          <div class="card-body">
-            <div class="card-top"><h3>More to come</h3><span class="tag">In progress</span></div>
-            <p>New ideas are always taking shape. Check back soon to see what we're playing with.</p>
-            <a class="card-link" href="mailto:hello@example.com">SAY HELLO <span>↗</span></a>
-          </div>
-        </article>
-      </div>
+    <!-- Support & FAQ (#support anchor - Use this URL for App Store Connect Support URL) -->
+    <section id="support">
+        <h2 class="section-title">Support & FAQ</h2>
+        <div class="support-box">
+            <div class="faq-item">
+                <div class="faq-q">Q: Need further assistance or have feedback?</div>
+                <div class="faq-a">A: Feel free to reach out to our support team via email. We typically respond within 24 hours.</div>
+                <!-- Replace with your real support email -->
+                <a href="mailto:antzhengyi@gmail.com" class="contact-email">Contact Support: antzhengyi@gmail.com</a>
+            </div>
+        </div>
     </section>
 
-    <section class="about wrap reveal" id="studio">
-      <div>
-        <div class="eyebrow">A little about us</div>
-        <h2>Made to be played.<br>Made to be loved.</h2>
-        <div class="accent-line"></div>
-      </div>
-      <p>We're an independent game studio drawn to simple ideas and memorable experiences. From the first sketch to the final polish, we care about the small details that make a game feel just right. Our goal is simple: make games that are easy to pick up, satisfying to master, and hard to put down.</p>
+    <!-- Privacy Policy (#privacy anchor - Can be used for App Store Connect Privacy Policy URL) -->
+    <section id="privacy">
+        <h2 class="section-title">Privacy Policy</h2>
+        <div class="support-box">
+            <p class="faq-a">
+                We respect your privacy. Our applications do not collect, store, or sell your personally identifiable information without your consent. If third-party analytics or advertising services (such as Unity Ads or AdMob) are used, data is handled strictly to improve app performance and deliver core services. If you have any privacy-related questions, please contact us via the support email listed above.
+            </p>
+        </div>
     </section>
-  </main>
 
-  <footer class="wrap">
-    <div>© <span id="year"></span> Small Hours Studio. Made with care.</div>
-    <div class="footer-links">
-      <a href="mailto:hello@example.com">Contact</a>
-      <a href="#">Privacy</a>
-      <a href="#">Instagram</a>
-    </div>
-  </footer>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#games">Games</a>
+            <a href="#support">Support</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="mailto:support@yourdomain.com">Contact Us</a>
+        </div>
+        <div>© 2026 Rainbow Studio. All rights reserved.</div>
+    </footer>
+</div>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-  </script>
 </body>
 </html>
-
