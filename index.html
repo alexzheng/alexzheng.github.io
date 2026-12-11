@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rainbow Studio – Mobile Games & Apps</title>
+    <title>Rainbow Studio – Games & Apps</title>
     <style>
         :root {
             --bg-color: #ffffff;
@@ -29,11 +29,10 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 840px;
             margin: 0 auto;
         }
 
-        /* Header */
         header {
             padding: 60px 0 40px;
             text-align: center;
@@ -51,7 +50,6 @@
             font-size: 16px;
         }
 
-        /* Sections */
         section {
             margin-bottom: 60px;
         }
@@ -64,14 +62,16 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* App Cards */
         .app-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 32px;
+        }
+
+        .app-header {
             display: flex;
             align-items: flex-start;
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 28px;
-            margin-bottom: 24px;
             gap: 24px;
         }
 
@@ -79,14 +79,18 @@
             width: 96px;
             height: 96px;
             border-radius: 22px;
-            background-color: #ddd;
+            background-color: #e5e5ea;
             object-fit: cover;
             flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .app-info {
+            flex: 1;
         }
 
         .app-info h3 {
-            font-size: 20px;
+            font-size: 22px;
             margin-bottom: 8px;
         }
 
@@ -127,7 +131,24 @@
             border: 1px solid #d2d2d7;
         }
 
-        /* Support & FAQ */
+        .screenshots-gallery {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            margin-top: 22px;
+            padding-bottom: 8px;
+            scrollbar-width: thin;
+        }
+
+        .screenshots-gallery img {
+            height: 260px;
+            width: auto;
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+        }
+
         .support-box {
             background: var(--card-bg);
             border-radius: 16px;
@@ -160,7 +181,6 @@
             text-decoration: none;
         }
 
-        /* Footer */
         footer {
             padding: 40px 0 60px;
             border-top: 1px solid var(--border-color);
@@ -183,9 +203,8 @@
             text-decoration: underline;
         }
 
-        /* Mobile Responsive */
         @media (max-width: 600px) {
-            .app-card {
+            .app-header {
                 flex-direction: column;
                 align-items: center;
                 text-align: center;
@@ -193,72 +212,162 @@
             .store-buttons {
                 justify-content: center;
             }
+            .screenshots-gallery img {
+                height: 220px;
+            }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- Studio Header -->
     <header>
         <div class="studio-logo">RAINBOW STUDIO</div>
         <div class="studio-tagline">Crafting simple, fun, and engaging mobile experiences</div>
     </header>
 
-    <!-- Games Showcase (#games anchor) -->
     <section id="games">
         <h2 class="section-title">Our Games</h2>
-
-        <!-- Game 1 -->
-        <div class="app-card">
-            <!-- Replace with your actual app icon URL -->
-            <img src="icons/fox.png" alt="App Icon" class="app-icon">
-            <div class="app-info">
-                <h3>Fox Sudoku: Brain Puzzles</h3>
-                <p>A minimalist logic puzzle game that challenges your mind and creativity. Navigate through intricate levels, plan every move carefully, and enjoy a satisfying problem-solving experience.</p>
-                <div class="store-buttons">
-                    <a href="https://apps.apple.com/us/app/fox-sudoku-brain-puzzles/id6830502035" class="btn btn-apple" target="_blank">Download on the App Store</a>
-                    <!-- Remove the line below if your app is iOS-only -->
-                    <a href="https://play.google.com/store/apps/details?id=com.rainbow.foxlet" class="btn btn-google" target="_blank">Get it on Google Play</a>
-                </div>
-            </div>
+        <div id="apps-container">
+            <p style="color: var(--text-secondary);">Loading apps...</p>
         </div>
     </section>
 
-    <!-- Support & FAQ (#support anchor - Use this URL for App Store Connect Support URL) -->
     <section id="support">
         <h2 class="section-title">Support & FAQ</h2>
         <div class="support-box">
             <div class="faq-item">
+                <div class="faq-q">Q: How do I restore my purchases or subscriptions?</div>
+                <div class="faq-a">A: Make sure you are signed in with the same Apple ID used for the original purchase. Open the in-app Settings menu and tap "Restore Purchases".</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">Q: The app is crashing or freezing. What should I do?</div>
+                <div class="faq-a">A: Please force-close the app completely and restart it. You can also check the App Store to ensure you have the latest version installed.</div>
+            </div>
+            <div class="faq-item">
                 <div class="faq-q">Q: Need further assistance or have feedback?</div>
                 <div class="faq-a">A: Feel free to reach out to our support team via email. We typically respond within 24 hours.</div>
-                <!-- Replace with your real support email -->
                 <a href="mailto:antzhengyi@gmail.com" class="contact-email">Contact Support: antzhengyi@gmail.com</a>
             </div>
         </div>
     </section>
 
-    <!-- Privacy Policy (#privacy anchor - Can be used for App Store Connect Privacy Policy URL) -->
     <section id="privacy">
         <h2 class="section-title">Privacy Policy</h2>
         <div class="support-box">
             <p class="faq-a">
-                We respect your privacy. Our applications do not collect, store, or sell your personally identifiable information without your consent. If third-party analytics or advertising services (such as Unity Ads or AdMob) are used, data is handled strictly to improve app performance and deliver core services. If you have any privacy-related questions, please contact us via the support email listed above.
+                We respect your privacy. Our applications do not collect, store, or sell your personally identifiable information without your consent. If third-party analytics or advertising services are used, data is handled strictly to improve app performance and deliver core services. If you have any privacy-related questions, please contact us via the support email listed above.
             </p>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-links">
             <a href="#games">Games</a>
             <a href="#support">Support</a>
             <a href="#privacy">Privacy Policy</a>
-            <a href="mailto:support@yourdomain.com">Contact Us</a>
+            <a href="mailto:antzhengyi@gmail.com">Contact Us</a>
         </div>
         <div>© 2026 Rainbow Studio. All rights reserved.</div>
     </footer>
 </div>
 
+<script>
+    async function loadApps() {
+        const container = document.getElementById('apps-container');
+        try {
+            const listRes = await fetch('apps-list.json');
+            if (!listRes.ok) {
+                throw new Error('HTTP ' + listRes.status + ' when loading apps-list.json');
+            }
+            const folders = await listRes.json();
+
+            container.innerHTML = '';
+
+            for (const folder of folders) {
+                const infoRes = await fetch(folder + '/info.json');
+                if (!infoRes.ok) {
+                    console.warn('Skipped folder (cannot load info.json):', folder);
+                    continue;
+                }
+                const info = await infoRes.json();
+
+                const card = document.createElement('div');
+                card.className = 'app-card';
+
+                const header = document.createElement('div');
+                header.className = 'app-header';
+
+                const icon = document.createElement('img');
+                icon.className = 'app-icon';
+                icon.src = folder + '/icon.png';
+                icon.alt = info.title + ' Icon';
+
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'app-info';
+
+                const title = document.createElement('h3');
+                title.textContent = info.title;
+
+                const desc = document.createElement('p');
+                desc.textContent = info.description;
+
+                const btnGroup = document.createElement('div');
+                btnGroup.className = 'store-buttons';
+
+                if (info.appStoreUrl) {
+                    const appleBtn = document.createElement('a');
+                    appleBtn.href = info.appStoreUrl;
+                    appleBtn.className = 'btn btn-apple';
+                    appleBtn.target = '_blank';
+                    appleBtn.textContent = 'Download on the App Store';
+                    btnGroup.appendChild(appleBtn);
+                }
+
+                if (info.googlePlayUrl) {
+                    const googleBtn = document.createElement('a');
+                    googleBtn.href = info.googlePlayUrl;
+                    googleBtn.className = 'btn btn-google';
+                    googleBtn.target = '_blank';
+					googleBtn.textContent = 'Get it on Google Play';
+					btnGroup.appendChild(googleBtn);
+				}
+				if (info.webUrl) {
+				    var a3 = document.createElement('a');
+				    a3.href = folder + '/' + info.webUrl;
+				    a3.className = 'btn btn-google';
+				    a3.target = '_blank';
+				    a3.textContent = 'Play in Browser';
+				    btnGroup.appendChild(a3);
+				}
+				
+					infoDiv.appendChild(title);
+					infoDiv.appendChild(desc);
+					infoDiv.appendChild(btnGroup);
+					header.appendChild(icon);
+					header.appendChild(infoDiv);
+					card.appendChild(header);
+					if (info.screenshots && info.screenshots.length > 0) {
+					const gallery = document.createElement('div');
+					gallery.className = 'screenshots-gallery';
+					info.screenshots.forEach(function(imgName) {
+					const img = document.createElement('img');
+					img.src = folder + '/' + imgName;
+					img.alt = info.title + ' screenshot';
+					img.loading = 'lazy';
+					gallery.appendChild(img);
+					});
+					card.appendChild(gallery);
+					}
+					container.appendChild(card);
+					}
+					} catch (error) {
+					console.error(error);
+					container.textContent = 'Load failed: ' + error.message;
+					}
+					}
+					// 在此处直接调用 loadApps()
+					loadApps();
+</script>
 </body>
 </html>
