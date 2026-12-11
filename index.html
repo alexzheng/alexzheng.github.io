@@ -273,101 +273,122 @@
 </div>
 
 <script>
-    async function loadApps() {
-        const container = document.getElementById('apps-container');
-        try {
-            const listRes = await fetch('apps-list.json');
-            if (!listRes.ok) {
-                throw new Error('HTTP ' + listRes.status + ' when loading apps-list.json');
-            }
-            const folders = await listRes.json();
+function renderCardContent(card, folder, info) {
+    var header = document.createElement('div');
+    header.className = 'app-header';
 
-            container.innerHTML = '';
+    var icon = document.createElement('img');
+    icon.className = 'app-icon';
+    icon.src = folder + '/icon.png';
+    icon.alt = info.title;
+    icon.loading = 'lazy';
 
-            for (const folder of folders) {
-                const infoRes = await fetch(folder + '/info.json');
-                if (!infoRes.ok) {
-                    console.warn('Skipped folder (cannot load info.json):', folder);
-                    continue;
-                }
-                const info = await infoRes.json();
+    var infoDiv = document.createElement('div');
+    infoDiv.className = 'app-info';
 
-                const card = document.createElement('div');
-                card.className = 'app-card';
+    var title = document.createElement('h3');
+    title.textContent = info.title;
 
-                const header = document.createElement('div');
-                header.className = 'app-header';
+    var desc = document.createElement('p');
+    desc.textContent = info.description;
 
-                const icon = document.createElement('img');
-                icon.className = 'app-icon';
-                icon.src = folder + '/icon.png';
-                icon.alt = info.title + ' Icon';
+    var btnGroup = document.createElement('div');
+    btnGroup.className = 'store-buttons';
 
-                const infoDiv = document.createElement('div');
-                infoDiv.className = 'app-info';
+    if (info.appStoreUrl) {
+        var a1 = document.createElement('a');
+        a1.href = info.appStoreUrl;
+        a1.className = 'btn btn-apple';
+        a1.target = '_blank';
+        a1.textContent = 'Download on the App Store';
+        btnGroup.appendChild(a1);
+    }
 
-                const title = document.createElement('h3');
-                title.textContent = info.title;
+    if (info.googlePlayUrl) {
+        var a2 = document.createElement('a');
+        a2.href = info.googlePlayUrl;
+        a2.className = 'btn btn-google';
+        a2.target = '_blank';
+        a2.textContent = 'Get it on Google Play';
+        btnGroup.appendChild(a2);
+    }
 
-                const desc = document.createElement('p');
-                desc.textContent = info.description;
+    if (info.webUrl) {
+        var a3 = document.createElement('a');
+        a3.href = folder + '/' + info.webUrl;
+        a3.className = 'btn btn-google';
+        a3.target = '_blank';
+        a3.textContent = 'Play in Browser';
+        btnGroup.appendChild(a3);
+    }
 
-                const btnGroup = document.createElement('div');
-                btnGroup.className = 'store-buttons';
+    infoDiv.appendChild(title);
+    infoDiv.appendChild(desc);
+    infoDiv.appendChild(btnGroup);
 
-                if (info.appStoreUrl) {
-                    const appleBtn = document.createElement('a');
-                    appleBtn.href = info.appStoreUrl;
-                    appleBtn.className = 'btn btn-apple';
-                    appleBtn.target = '_blank';
-                    appleBtn.textContent = 'Download on the App Store';
-                    btnGroup.appendChild(appleBtn);
-                }
+    header.appendChild(icon);
+    header.appendChild(infoDiv);
+    card.appendChild(header);
 
-                if (info.googlePlayUrl) {
-                    const googleBtn = document.createElement('a');
-                    googleBtn.href = info.googlePlayUrl;
-                    googleBtn.className = 'btn btn-google';
-                    googleBtn.target = '_blank';
-					googleBtn.textContent = 'Get it on Google Play';
-					btnGroup.appendChild(googleBtn);
-				}
-				if (info.webUrl) {
-				    var a3 = document.createElement('a');
-				    a3.href = folder + '/' + info.webUrl;
-				    a3.className = 'btn btn-google';
-				    a3.target = '_blank';
-				    a3.textContent = 'Play in Browser';
-				    btnGroup.appendChild(a3);
-				}
-				
-					infoDiv.appendChild(title);
-					infoDiv.appendChild(desc);
-					infoDiv.appendChild(btnGroup);
-					header.appendChild(icon);
-					header.appendChild(infoDiv);
-					card.appendChild(header);
-					if (info.screenshots && info.screenshots.length > 0) {
-					const gallery = document.createElement('div');
-					gallery.className = 'screenshots-gallery';
-					info.screenshots.forEach(function(imgName) {
-					const img = document.createElement('img');
-					img.src = folder + '/' + imgName;
-					img.alt = info.title + ' screenshot';
-					img.loading = 'lazy';
-					gallery.appendChild(img);
-					});
-					card.appendChild(gallery);
-					}
-					container.appendChild(card);
-					}
-					} catch (error) {
-					console.error(error);
-					container.textContent = 'Load failed: ' + error.message;
-					}
-					}
-					// 在此处直接调用 loadApps()
-					loadApps();
+    if (info.screenshots && info.screenshots.length > 0) {
+        var gallery = document.createElement('div');
+        gallery.className = 'screenshots-gallery';
+        for (var j = 0; j < info.screenshots.length; j++) {
+            var img = document.createElement('img');
+            img.src = folder + '/' + info.screenshots[j];
+            img.alt = info.title;
+            img.loading = 'lazy';
+            gallery.appendChild(img);
+        }
+        card.appendChild(gallery);
+    }
+}
+
+async function loadApps() {
+    var container = document.getElementById('apps-container');
+    try {
+        var listRes = await fetch('apps-list.json', { cache: 'no-store' });
+        if (!listRes.ok) throw new Error('HTTP ' + listRes.status + ' loading apps-list.json');
+        var folders = await listRes.json();
+
+        container.innerHTML = '';
+
+        // 1. 先按列表顺序创建好卡片占位符，保证顺序不乱
+        var placeholders = folders.map(function(folder) {
+            var card = document.createElement('div');
+            card.className = 'app-card';
+            container.appendChild(card);
+            return { folder: folder, card: card };
+        });
+
+        // 2. 并行发起所有 info.json 请求，谁先返回就立刻渲染谁
+        var tasks = placeholders.map(function(item) {
+            return fetch(item.folder + '/info.json', { cache: 'no-store' })
+                .then(function(res) {
+                    if (!res.ok) throw new Error('Skip');
+                    return res.json();
+                })
+                .then(function(info) {
+                    renderCardContent(item.card, item.folder, info);
+                })
+                .catch(function() {
+                    // 如果某个文件夹缺少 info.json，自动移除对应的空占位符
+                    item.card.remove();
+                });
+        });
+
+        await Promise.all(tasks);
+
+        if (container.children.length === 0) {
+            container.textContent = 'No valid info.json found in listed folders.';
+        }
+    } catch (err) {
+        container.textContent = 'Error: ' + err.message;
+    }
+}
+
+loadApps();
 </script>
+
 </body>
 </html>
